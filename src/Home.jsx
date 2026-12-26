@@ -488,13 +488,7 @@ export default function Home() {
             >
               Enquiry Now
             </Link>
-            <Link
-              className="mc-btn"
-              to="/admin"
-              onClick={() => setMenuOpen(false)}
-            >
-              Login
-            </Link>
+            
 
           </div>
         </nav>
@@ -684,7 +678,13 @@ export default function Home() {
         {/* FOOTER */}
 
         <footer className="mc-footer">
-
+         <Link
+              className="mc-btn"
+              to="/admin"
+              onClick={() => setMenuOpen(false)}
+            >
+              Login
+            </Link>
           <strong>Madhav College</strong>
 
           <p>Learn • Grow • Succeed</p>
