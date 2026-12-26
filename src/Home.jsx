@@ -680,7 +680,7 @@ export default function Home() {
         <footer className="mc-footer">
          <Link
               className="mc-btn"
-              to="/admin"
+              to="/admin-login"
               onClick={() => setMenuOpen(false)}
             >
               Login

@@ -1,29 +1,47 @@
 
 import React from "react";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import {
+  BrowserRouter,
+  Routes,
+  Route,
+  Navigate
+} from "react-router-dom";
 
 import Home from "./Home";
 import AdmissionEnquiry from "./AdmissionEnquiry";
 import Admin from "./Admin";
+import AdminLogin from "./Adminlogin";
+
+// Protected Admin Route
+function ProtectedAdmin() {
+  const isLoggedIn =
+    sessionStorage.getItem("madhav_admin_logged_in") === "true";
+
+  return isLoggedIn ? <Admin /> : <Navigate to="/admin-login" replace />;
+}
 
 function App() {
   return (
     <BrowserRouter>
       <Routes>
 
-        {/* College Home Page */}
         <Route path="/" element={<Home />} />
 
-        {/* Student Enquiry and Admission Form */}
         <Route
           path="/admission-enquiry"
           element={<AdmissionEnquiry />}
         />
 
-        {/* Separate Admin Dashboard */}
-        <Route path="/admin" element={<Admin />} />
+        <Route
+          path="/admin-login"
+          element={<AdminLogin />}
+        />
 
-        {/* Page Not Found */}
+        <Route
+          path="/admin"
+          element={<ProtectedAdmin />}
+        />
+
         <Route
           path="*"
           element={
