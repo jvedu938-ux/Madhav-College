@@ -14,7 +14,7 @@ export default function AdminLogin() {
     e.preventDefault();
 
     if (
-      adminId.trim() === ADMIN_ID &&
+      adminId.trim() === adminId &&
       password === ADMIN_PASSWORD
     ) {
       sessionStorage.setItem("madhav_admin_logged_in", "true");
