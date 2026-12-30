@@ -10,10 +10,6 @@ export default function AdminLogin() {
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
-  // Temporary demo credentials
-  const ADMIN_ID = "admin@madhavcollege.com";
-  const ADMIN_PASSWORD = "Madhav@123";
-
   const handleLogin = (e) => {
     e.preventDefault();
 
