@@ -10,19 +10,25 @@ export default function AdminLogin() {
   const [error, setError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
-  const handleLogin = (e) => {
-    e.preventDefault();
+  
+const handleLogin = (e) => {
+  e.preventDefault();
+  setError("");
 
-    if (
-      adminId.trim() === adminId &&
-      password === ADMIN_PASSWORD
-    ) {
-      sessionStorage.setItem("madhav_admin_logged_in", "true");
-      navigate("/admin", { replace: true });
-    } else {
-      setError("Invalid Admin ID or Password!");
-    }
-  };
+  const ADMIN_ID = import.meta.env.VITE_ADMIN_ID;
+  const ADMIN_PASSWORD = import.meta.env.VITE_ADMIN_PASSWORD;
+
+  if (
+    adminId.trim() === ADMIN_ID &&
+    password === ADMIN_PASSWORD
+  ) {
+    sessionStorage.setItem("madhav_admin_logged_in", "true");
+    navigate("/admin", { replace: true });
+  } else {
+    setError("Invalid Admin ID or Password!");
+  }
+};
+
 
   return (
     <div style={{
